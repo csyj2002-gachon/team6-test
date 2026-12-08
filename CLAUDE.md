@@ -10,9 +10,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 공공데이터포털(data.go.kr) API를 **한 번** 불러 응답을 `data/`에 JSON으로 저장하고,
   `index.html`은 그 저장된 파일만 읽어 화면에 보여 준다. 화면은 API를 직접 부르지 않는다.
 - 인증키는 `.env`의 `DATA_GO_KR_KEY` 변수에 있다 (형식은 `.env.example` 참고). `.env`는 `.gitignore`로 제외되어 있다.
-- 아직 빌드·린트·테스트 도구는 없다. `index.html`이 `fetch`로 `data/*.json`을 읽으면 `file://`로 열 때 막히므로, 확인할 때는 저장소 루트에서 로컬 서버로 연다:
+- 데이터 받기: `python3 scripts/fetch_tylenol.py` → `data/tylenol.json` (파일이 이미 있으면 다시 부르지 않음, `--force`로만 덮어씀). 표준 라이브러리만 쓰며, python.org판 Python의 인증서 문제 때문에 macOS의 `/etc/ssl/cert.pem`을 쓴다.
+- 빌드·린트·테스트 도구는 없다. `index.html`은 `fetch`로 JSON을 읽으므로 `file://`로 열면 막힌다. 로컬 서버로 열되, 저장소 루트를 서비스하면 `.env`도 열리므로 반드시 내 컴퓨터에서만 접속되게 한다 (사람이 직접 실행):
   ```bash
-  python3 -m http.server 8000
+  python3 -m http.server 8000 --bind 127.0.0.1
   ```
 
 ## 꼭 지킬 것
