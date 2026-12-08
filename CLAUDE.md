@@ -4,6 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # 6조 P실무프로젝트: [주제]
 
+안녕하세요, 6조 프로젝트에 오신 것을 환영합니다! 아래 규칙을 지키며 함께 작업해 주세요.
+
 ## 이 프로젝트
 - 공공데이터포털(data.go.kr) API를 **한 번** 불러 응답을 `data/`에 JSON으로 저장하고,
   `index.html`은 그 저장된 파일만 읽어 화면에 보여 준다. 화면은 API를 직접 부르지 않는다.
